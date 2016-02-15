@@ -8,7 +8,7 @@
 - 1.3 启动容器
 ``` docker run -ti -p 50001:22 ubuntu:14.04 ```
 
-**注：**``p 50001:22``是将容器内的ssh服务端口22映射到虚拟机的50001端口，方便secureCRT连接容器
+>**注：**``p 50001:22``是将容器内的ssh服务端口22映射到虚拟机的50001端口，方便secureCRT连接容器
 
 - 1.4 创建用户
 ```adduser linshangzhen```
@@ -16,6 +16,6 @@
 - 1.5 安装ssh
 ```sudo apt-get install ssh```
 
-**注：**至此，可以利用secureCRT连接容器，注意连接端口为之前设置的50001，用户为linshangzhen，密码为linshangzhen
+>**注：**至此，可以利用secureCRT连接容器，注意连接端口为之前设置的50001，用户为linshangzhen，密码为linshangzhen
 
 - 1.6 安装JDK
