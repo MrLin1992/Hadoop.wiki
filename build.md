@@ -20,7 +20,7 @@
 
 ```sudo apt-get install ssh```
 
->**注：**至此，可以利用secureCRT连接容器，注意连接端口为之前设置的50001，用户为linshangzhen，密码为linshangzhen
+>**注：**至此，可以利用secureCRT连接容器，注意连接主机名为虚拟机IP，连接端口为之前设置的50001，用户为linshangzhen，密码为linshangzhen
 
 - 1.6 安装JDK
 
