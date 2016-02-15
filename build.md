@@ -46,13 +46,23 @@ mkdir hadoop
 wget -4 http://archive.cloudera.com/cdh5/cdh/5/hadoop-2.6.0-cdh5.5.1.tar.gz
 tar xvzf hadoop-2.6.0-cdh5.5.1.tar.gz
 ```
-- 1.9 修改etc/hosts
+
+- 1.9 配置环境变量
+修改~/.bashrc文件。在文件末尾加入下面配置信息：
+```
+export JAVA_HOME=/usr/lib/jvm/java-7-oracle
+export HADOOP_HOME=/home/linshangzhen/hadoop/hadoop-2.6.0-cdh5.5.1
+export HADOOP_CONFIG_HOME=$HADOOP_HOME/etc/hadoop
+export PATH=$PATH:$HADOOP_HOME/bin
+export PATH=$PATH:$HADOOP_HOME/sbin
+```
+
+- 1.10 修改etc/hosts
 ```
 
 ```
-- 1.10 保存为临时镜像
+- 1.11 保存为临时镜像（docker终端）
 ```
-exit        //退出容器
 docker ps   //查看容器ID
 docker commit [当前容器id] ubuntu:temp
 ```
@@ -76,13 +86,14 @@ $ ssh-keygen -t dsa -P '' -f ~/.ssh/id_dsa
 //第二步：导入authorized_keys，实现local免密码登陆（master）
 $ cat ~/.ssh/id_dsa.pub >> ~/.ssh/authorized_keys
 
-//第三步：进入master的.ssh目录，将（master）
-scp authorized_keys aboutyun@slave1:~/.ssh/authorized_keys_from_master
+//第三步：进入master的.ssh目录，将master的authorized_keys拷贝到slave上（master）
+scp authorized_keys linshangzhen@slave:~/.ssh/authorized_keys_from_master
 
 //第四步：进入slave的.ssh目录，将master的公钥添加到authorized_keys中，实现master到slave的免密码登陆（slave）
 cat authorized_keys_from_master  >>  authorized_keys
 
 ```
+- 2.2 
 
 
 #### 3.配置slave（DataNode+NodeManager）
