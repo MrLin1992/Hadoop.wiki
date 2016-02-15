@@ -75,7 +75,7 @@ docker commit [当前容器id] ubuntu:temp
  - 2.0 启动master和slave
 ```
 docker run -ti -d -p 50001:22 -h master ubuntu:temp
-docker run -ti -d -p 50002:22 -h master ubuntu:temp
+docker run -ti -d -p 50002:22 -h slave ubuntu:temp
 ```
 
  - 2.1 ssh连接
@@ -112,7 +112,7 @@ export JAVA_HOME=/usr/lib/jvm/java-7-oracle
 <configuration>
     <property>
         <name>dfs.replication</name>
-        <value>3</value>
+        <value>2</value>
         <final>true</final>
     </property>
 
@@ -123,6 +123,7 @@ export JAVA_HOME=/usr/lib/jvm/java-7-oracle
     </property>
 </configuration>
 ```
+>**注：**之前要新建文件夹/home/linshangzhen/hadoop/dfs/name
 
 - 2.5 mapred-site.xml配置
 ```
