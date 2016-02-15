@@ -92,7 +92,14 @@ scp authorized_keys linshangzhen@slave:~/.ssh/authorized_keys_from_master
 //第四步：进入slave的.ssh目录，将master的公钥添加到authorized_keys中，实现master到slave的免密码登陆（slave）
 cat authorized_keys_from_master  >>  authorized_keys
 ```
-- 2.2 core-site.xml配置
+
+- 2.2 hadoop-env.sh配置
+```
+# The java implementation to use.
+export JAVA_HOME=/usr/lib/jvm/java-7-oracle
+```
+
+- 2.3 core-site.xml配置
 ```
 <property>
   <name>fs.defaultFS</name>
@@ -100,7 +107,7 @@ cat authorized_keys_from_master  >>  authorized_keys
 </property>
 ```
 
-- 2.3 hdfs-site.xml配置
+- 2.4 hdfs-site.xml配置
 ```
 <configuration>
     <property>
@@ -117,6 +124,36 @@ cat authorized_keys_from_master  >>  authorized_keys
 </configuration>
 ```
 
+- 2.5 mapred-site.xml配置
+```
+<configuration>
+  <property>
+    <name>mapreduce.framework.name</name>
+    <value>yarn</value>
+  </property>
+</configuration>
+```
+
+- 2.6 yarn-site.xml配置
+```
+```
+
+- 2.7 格式化 namenode
+```
+hadoop namenode -format
+```
+
+
+
+
+
+
+
+
+
+
+
+
 
 #### 3.配置slave（DataNode+NodeManager）
 - 2.2 core-site.xml配置
@@ -132,7 +169,7 @@ cat authorized_keys_from_master  >>  authorized_keys
 <configuration>
     <property>
         <name>dfs.replication</name>
-        <value>3</value>
+        <value>2</value>
         <final>true</final>
     </property>
 
@@ -142,3 +179,14 @@ cat authorized_keys_from_master  >>  authorized_keys
     </property>
 </configuration>
 ```
+
+- 2.4 mapred-site.xml配置
+```
+<configuration>
+  <property>
+    <name>mapreduce.framework.name</name>
+    <value>yarn</value>
+  </property>
+</configuration>
+```
+
