@@ -68,9 +68,7 @@ docker commit [当前容器id] ubuntu:temp
 ```
 
 
->**注：**至此，安装环境已准备好，接下来对master和slave分别进行配置
-
-#### 2.配置master（NameNode+ResourceManager）
+#### 2.配置hadoop
 
  - 2.0 启动master和slave
 ```
@@ -121,9 +119,14 @@ export JAVA_HOME=/usr/lib/jvm/java-7-oracle
         <value>/home/linshangzhen/hadoop/dfs/name</value>
         <final>true</final>
     </property>
+
+    <property>
+        <name>dfs.datanode.data.dir</name>
+        <value>/home/linshangzhen/hadoop/dfs/data</value>
+    </property>
 </configuration>
 ```
->**注：**之前要新建文件夹/home/linshangzhen/hadoop/dfs/name
+>**注：**之前要新建文件夹/home/linshangzhen/hadoop/dfs/name[data]
 
 - 2.5 mapred-site.xml配置
 ```
@@ -137,6 +140,24 @@ export JAVA_HOME=/usr/lib/jvm/java-7-oracle
 
 - 2.6 yarn-site.xml配置
 ```
+<configuration>
+  <property>
+    <description>The hostname of the RM.</description>
+    <name>yarn.resourcemanager.hostname</name>
+    <value>SY-0217</value>
+  </property>  
+
+  <property>
+    <name>yarn.nodemanager.local-dirs</name>
+    <value>/home/dongxicheng/hadoop/yarn/local</value>
+  </property>
+
+  <property>
+    <description>the valid service name should only contain a-zA-Z0-9_ and can not start with numbers</description>
+    <name>yarn.nodemanager.aux-services</name>
+    <value>mapreduce_shuffle</value>
+  </property>
+</configuration>
 ```
 
 - 2.7 格式化 namenode
@@ -154,40 +175,4 @@ hadoop namenode -format
 
 
 
-
-
-#### 3.配置slave（DataNode+NodeManager）
-- 2.2 core-site.xml配置
-```
-<property>
-  <name>fs.defaultFS</name>
-  <value>hdfs://master:9000</value>
-</property>
-```
-
-- 2.3 hdfs-site.xml配置
-```
-<configuration>
-    <property>
-        <name>dfs.replication</name>
-        <value>2</value>
-        <final>true</final>
-    </property>
-
-    <property>
-        <name>dfs.datanode.data.dir</name>
-        <value>/home/linshangzhen/hadoop/dfs/data</value>
-    </property>
-</configuration>
-```
-
-- 2.4 mapred-site.xml配置
-```
-<configuration>
-  <property>
-    <name>mapreduce.framework.name</name>
-    <value>yarn</value>
-  </property>
-</configuration>
-```
 
