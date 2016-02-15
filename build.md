@@ -91,9 +91,54 @@ scp authorized_keys linshangzhen@slave:~/.ssh/authorized_keys_from_master
 
 //第四步：进入slave的.ssh目录，将master的公钥添加到authorized_keys中，实现master到slave的免密码登陆（slave）
 cat authorized_keys_from_master  >>  authorized_keys
-
 ```
-- 2.2 
+- 2.2 core-site.xml配置
+```
+<property>
+  <name>fs.defaultFS</name>
+  <value>hdfs://master:9000</value>
+</property>
+```
+
+- 2.3 hdfs-site.xml配置
+```
+<configuration>
+    <property>
+        <name>dfs.replication</name>
+        <value>3</value>
+        <final>true</final>
+    </property>
+
+    <property>
+        <name>dfs.namenode.name.dir</name>
+        <value>/home/linshangzhen/hadoop/dfs/name</value>
+        <final>true</final>
+    </property>
+</configuration>
+```
 
 
 #### 3.配置slave（DataNode+NodeManager）
+- 2.2 core-site.xml配置
+```
+<property>
+  <name>fs.defaultFS</name>
+  <value>hdfs://master:9000</value>
+</property>
+```
+
+- 2.3 hdfs-site.xml配置
+```
+<configuration>
+    <property>
+        <name>dfs.replication</name>
+        <value>3</value>
+        <final>true</final>
+    </property>
+
+    <property>
+        <name>dfs.datanode.data.dir</name>
+        <value>/home/linshangzhen/hadoop/dfs/data</value>
+    </property>
+</configuration>
+```
