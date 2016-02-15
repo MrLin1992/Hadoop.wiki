@@ -43,7 +43,7 @@ sudo apt-get install -y wget
 ```
 cd ~
 mkdir hadoop 
-wget http://archive.cloudera.com/cdh5/cdh/5/hadoop-2.6.0-cdh5.5.1.tar.gz
+wget -4 http://archive.cloudera.com/cdh5/cdh/5/hadoop-2.6.0-cdh5.5.1.tar.gz
 tar xvzf hadoop-2.6.0-cdh5.5.1.tar.gz
 ```
 
@@ -53,11 +53,36 @@ exit        //退出容器
 docker ps   //查看容器ID
 docker commit [当前容器id] ubuntu:temp
 ```
+
+- 1.10 修改etc/hosts
+```
+
+```
 >**注：**至此，安装环境已准备好，接下来对master和slave分别进行配置
 
 #### 2.配置master（NameNode+ResourceManager）
 
+ - 2.0 启动master和slave
+```
+docker run -ti -d -p 50001:22 -h master ubuntu:temp
+docker run -ti -d -p 50002:22 -h master ubuntu:temp
+```
+
  - 2.1 ssh连接
+```
+//第一步：产生密钥（master，slave）
+$ ssh-keygen -t dsa -P '' -f ~/.ssh/id_dsa
+
+//第二步：导入authorized_keys（master）
+$ cat ~/.ssh/id_dsa.pub >> ~/.ssh/authorized_keys
+
+//第三步：进入master的.ssh目录（master）
+scp authorized_keys aboutyun@slave1:~/.ssh/authorized_keys_from_master
+
+//第四步：进入slave的.ssh目录（slave）
+cat authorized_keys_from_master  >>  authorized_keys
+
+```
 
 
 #### 3.配置slave（DataNode+NodeManager）
