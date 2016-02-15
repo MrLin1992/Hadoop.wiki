@@ -19,3 +19,7 @@
 >**注：**至此，可以利用secureCRT连接容器，注意连接端口为之前设置的50001，用户为linshangzhen，密码为linshangzhen
 
 - 1.6 安装JDK
+
+#### 2.配置master（NameNode+ResourceManager）
+
+#### 3.配置slave（DataNode+NodeManager）
