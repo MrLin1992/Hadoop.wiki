@@ -144,12 +144,12 @@ export JAVA_HOME=/usr/lib/jvm/java-7-oracle
   <property>
     <description>The hostname of the RM.</description>
     <name>yarn.resourcemanager.hostname</name>
-    <value>SY-0217</value>
+    <value>master</value>
   </property>  
 
   <property>
     <name>yarn.nodemanager.local-dirs</name>
-    <value>/home/dongxicheng/hadoop/yarn/local</value>
+    <value>/home/linshangzhen/hadoop/yarn/local</value>
   </property>
 
   <property>
@@ -165,7 +165,38 @@ export JAVA_HOME=/usr/lib/jvm/java-7-oracle
 hadoop namenode -format
 ```
 
+- 2.8 保存镜像（docker终端）
+```
+docker commit [master的id] ubuntu:master
+docker commit [slave的id] ubuntu:slave
+```
 
+#### 3.运行
+
+- 3.0 启动容器
+```
+#### master ####
+docker run -ti -d -p 50001:22 -p 9000:9000 -p 9001:9001 -p 8088:8088 -p 50070:50070 -h master ubuntu:master
+
+#### slave1 ####
+docker run -ti -d -p 50002:22 -h slave1 ubuntu:slave
+
+#### slave2 ####
+docker run -ti -d -p 50003:22 -h slave2 ubuntu:slave
+
+#### slave3 ####
+docker run -ti -d -p 50004:22 -h slave3 ubuntu:slave
+
+```
+
+- 3.1 启动hdfs（在master节点）
+```
+sbin/start-dfs.sh
+```
+- 3.2 启动yarn
+```
+sbin/start-yarn.sh
+```
 
 
 
