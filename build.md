@@ -30,10 +30,34 @@ sudo apt-get install ssh
 ```
 sudo apt-get install software-properties-common python-software-properties
 sudo add-apt-repository ppa:webupd8team/java
-sodu apt-get update
+sodo apt-get update
 apt-get install oracle-java7-installer
 ```
 
+- 1.7 安装wget
+```
+sudo apt-get install -y wget
+```
+
+- 1.8 下载hadoop安装包并解压
+```
+cd ~
+mkdir hadoop 
+wget http://archive.cloudera.com/cdh5/cdh/5/hadoop-2.6.0-cdh5.5.1.tar.gz
+tar xvzf hadoop-2.6.0-cdh5.5.1.tar.gz
+```
+
+- 1.9 保存为临时镜像
+```
+exit        //退出容器
+docker ps   //查看容器ID
+docker commit [当前容器id] ubuntu:temp
+```
+>**注：**至此，安装环境已准备好，接下来对master和slave分别进行配置
+
 #### 2.配置master（NameNode+ResourceManager）
+
+ - 2.1 ssh连接
+
 
 #### 3.配置slave（DataNode+NodeManager）
