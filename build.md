@@ -18,7 +18,7 @@ docker run -ti -p 50001:22 ubuntu:14.04
 ```
 adduser linshangzhen
 ```
-
+>**注：**在使用sudo命令时遇到``[username] is not in the sudoers file``，可参考[这里](http://www.linuxidc.com/Linux/2010-12/30386.htm)
 
 - 1.5 安装ssh并开启ssh服务
 ```
@@ -199,7 +199,6 @@ sbin/start-dfs.sh
 ```
 sbin/start-yarn.sh
 ```
-
 
 
 
