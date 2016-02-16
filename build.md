@@ -29,6 +29,11 @@ sudo /etc/init.d/ssh start
 ```
 /usr/sbin/sshd
 ```
+修改/etc/ssh/ssh_config
+```
+StrictHostKeyChecking no
+UserKnownHostsFile /dev/null
+```
 
 >**注：**至此，可以利用secureCRT连接容器，注意连接主机名为虚拟机IP，连接端口为之前设置的50001，用户为linshangzhen，密码为linshangzhen
 
