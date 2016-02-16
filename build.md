@@ -72,28 +72,8 @@ export PATH=$PATH:$JAVA_HOME/bin
 source ~/.bashrc
 ```
 
-- 1.10 修改etc/hosts
-```
-172.17.0.2      master
-172.17.0.3      slave1
-172.17.0.4      slave2
-172.17.0.5      slave3
-172.17.0.6      slave4
-172.17.0.7      slave5
-172.17.0.8      slave6
-172.17.0.9      slave7
-172.17.0.10     slave8
-172.17.0.11     slave9
-172.17.0.12     slave10
-172.17.0.13     slave11
-172.17.0.14     slave12
-172.17.0.15     slave13
-172.17.0.16     slave14
-172.17.0.17     slave15
-```
->**注：**此处需谨慎，每次开启容器时ip就分配好了且不能修改，``172.17.0.2``为第一个运行的容器分配的IP
 
-- 1.11 保存为临时镜像（docker终端）
+- 1.10 保存为临时镜像（docker终端）
 ```
 docker ps   //查看容器ID
 docker commit [当前容器id] ubuntu:temp
@@ -108,7 +88,14 @@ docker run -ti -d -p 50001:22 -h master ubuntu:temp
 docker run -ti -d -p 50002:22 -h slave1 ubuntu:temp
 ```
 
- - 2.1 ssh连接
+ - 2.1 修改 /etc/hosts（master，slave）
+```
+172.17.0.2      master
+172.17.0.3      slave
+```
+>**注：**此处设置hosts只是为了配置方便，并不是集群运行时的配置
+
+ - 2.2 ssh连接
 ```
 //第一步：产生密钥（master，slave）
 $ ssh-keygen -t dsa -P '' -f ~/.ssh/id_dsa
@@ -123,13 +110,13 @@ scp authorized_keys linshangzhen@slave:~/.ssh/authorized_keys_from_master
 cat authorized_keys_from_master  >>  authorized_keys
 ```
 
-- 2.2 hadoop-env.sh配置
+- 2.3 hadoop-env.sh配置
 ```
 # The java implementation to use.
 export JAVA_HOME=/usr/lib/jdk1.7.0_67
 ```
 
-- 2.3 core-site.xml配置
+- 2.4 core-site.xml配置
 ```
 <property>
   <name>fs.defaultFS</name>
@@ -137,7 +124,7 @@ export JAVA_HOME=/usr/lib/jdk1.7.0_67
 </property>
 ```
 
-- 2.4 hdfs-site.xml配置
+- 2.5 hdfs-site.xml配置
 ```
 <configuration>
     <property>
@@ -160,7 +147,7 @@ export JAVA_HOME=/usr/lib/jdk1.7.0_67
 ```
 >**注：**之前要新建文件夹/home/linshangzhen/hadoop/dfs/name[data]
 
-- 2.5 mapred-site.xml配置
+- 2.6 mapred-site.xml配置
 ```
 <configuration>
   <property>
@@ -170,7 +157,7 @@ export JAVA_HOME=/usr/lib/jdk1.7.0_67
 </configuration>
 ```
 
-- 2.6 yarn-site.xml配置
+- 2.7 yarn-site.xml配置
 ```
 <configuration>
   <property>
@@ -192,12 +179,25 @@ export JAVA_HOME=/usr/lib/jdk1.7.0_67
 </configuration>
 ```
 
-- 2.7 格式化 namenode
+- 2.8 将配置文件拷贝到slave节点
+```
+scp ~/hadoop/hadoop-2.6.0/etc/hadoop/* linshangzhen@slave:~/hadoop/hadoop-2.6.0/etc/hadoop/
+```
+
+- 2.9 slaves配置（master）
+```
+slave1
+salve2
+salve3
+```
+>**注：**假设集群中有3台slave，slaves文件可以在集群运行添加节点时修改
+
+- 2.10 格式化 namenode（master）
 ```
 hadoop namenode -format
 ```
 
-- 2.8 保存镜像（docker终端）
+- 2.11 保存镜像（docker终端）
 ```
 docker commit [master的id] ubuntu:master
 docker commit [slave的id] ubuntu:slave
@@ -221,11 +221,32 @@ docker run -ti -d -p 50004:22 -h slave3 ubuntu:slave
 
 ```
 
-- 3.1 启动hdfs（在master节点）
+- 3.1 修改/etc/hosts文件
+```
+172.17.0.2      master
+172.17.0.3      slave1
+172.17.0.4      slave2
+172.17.0.5      slave3
+172.17.0.6      slave4
+172.17.0.7      slave5
+172.17.0.8      slave6
+172.17.0.9      slave7
+172.17.0.10     slave8
+172.17.0.11     slave9
+172.17.0.12     slave10
+172.17.0.13     slave11
+172.17.0.14     slave12
+172.17.0.15     slave13
+172.17.0.16     slave14
+172.17.0.17     slave15
+```
+>**注：**此处需谨慎，每次开启容器时ip就分配好了且不能修改，``172.17.0.2``为第一个运行的容器分配的IP
+
+- 3.2 启动hdfs（在master节点）
 ```
 sbin/start-dfs.sh
 ```
-- 3.2 启动yarn
+- 3.3 启动yarn
 ```
 sbin/start-yarn.sh
 ```
