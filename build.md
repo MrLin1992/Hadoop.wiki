@@ -22,8 +22,12 @@ adduser linshangzhen
 
 - 1.5 安装ssh并开启ssh服务
 ```
-sudo apt-get install ssh
+sudo apt-get install openssh-server
 sudo /etc/init.d/ssh start
+```
+设置在容器启动时SSH服务自动启动，在/root/.bashrc后追加：
+```
+/usr/sbin/sshd
 ```
 
 >**注：**至此，可以利用secureCRT连接容器，注意连接主机名为虚拟机IP，连接端口为之前设置的50001，用户为linshangzhen，密码为linshangzhen
@@ -88,6 +92,7 @@ source ~/.bashrc
 172.17.0.17     slave15
 ```
 >**注：**此处需谨慎，每次开启容器时ip就分配好了且不能修改，``172.17.0.2``为第一个运行的容器分配的IP
+
 - 1.11 保存为临时镜像（docker终端）
 ```
 docker ps   //查看容器ID
@@ -224,4 +229,3 @@ sbin/start-dfs.sh
 ```
 sbin/start-yarn.sh
 ```
-
