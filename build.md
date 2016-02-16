@@ -19,9 +19,11 @@ docker run -ti -p 50001:22 ubuntu:14.04
 adduser linshangzhen
 ```
 
-- 1.5 安装ssh
+
+- 1.5 安装ssh并开启ssh服务
 ```
 sudo apt-get install ssh
+sudo /etc/init.d/ssh start
 ```
 
 >**注：**至此，可以利用secureCRT连接容器，注意连接主机名为虚拟机IP，连接端口为之前设置的50001，用户为linshangzhen，密码为linshangzhen
@@ -197,7 +199,6 @@ sbin/start-dfs.sh
 ```
 sbin/start-yarn.sh
 ```
-
 
 
 
