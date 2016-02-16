@@ -100,7 +100,7 @@ docker commit [当前容器id] ubuntu:temp
  - 2.0 启动master和slave
 ```
 docker run -ti -d -p 50001:22 -h master ubuntu:temp
-docker run -ti -d -p 50002:22 -h slave ubuntu:temp
+docker run -ti -d -p 50002:22 -h slave1 ubuntu:temp
 ```
 
  - 2.1 ssh连接
