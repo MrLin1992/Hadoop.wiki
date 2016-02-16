@@ -61,6 +61,11 @@ export HADOOP_HOME=/home/linshangzhen/hadoop/hadoop-2.6.0
 export HADOOP_CONFIG_HOME=$HADOOP_HOME/etc/hadoop
 export PATH=$PATH:$HADOOP_HOME/bin
 export PATH=$PATH:$HADOOP_HOME/sbin
+export PATH=$PATH:$JAVA_HOME/sbin
+```
+使bashrc得修改生效：
+```
+source ~/.bashrc
 ```
 
 - 1.10 修改etc/hosts
@@ -203,6 +208,5 @@ sbin/start-dfs.sh
 ```
 sbin/start-yarn.sh
 ```
-
 
 
