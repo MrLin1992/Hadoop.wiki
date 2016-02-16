@@ -45,7 +45,7 @@ sudo apt-get install -y wget
 ```
 cd ~
 mkdir hadoop 
-wget -4 http://archive.cloudera.com/cdh5/cdh/5/hadoop-2.6.0-cdh5.5.1.tar.gz
+wget http://archive.cloudera.com/cdh5/cdh/5/hadoop-2.6.0-cdh5.5.1.tar.gz
 tar xvzf hadoop-2.6.0-cdh5.5.1.tar.gz
 ```
 
