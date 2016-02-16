@@ -118,10 +118,12 @@ export JAVA_HOME=/usr/lib/jdk1.7.0_67
 
 - 2.4 core-site.xml配置
 ```
+<configuration>
 <property>
   <name>fs.defaultFS</name>
   <value>hdfs://master:9000</value>
 </property>
+</configuration>
 ```
 
 - 2.5 hdfs-site.xml配置
