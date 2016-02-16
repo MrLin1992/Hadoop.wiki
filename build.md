@@ -29,10 +29,12 @@ sudo /etc/init.d/ssh start
 >**注：**至此，可以利用secureCRT连接容器，注意连接主机名为虚拟机IP，连接端口为之前设置的50001，用户为linshangzhen，密码为linshangzhen
 
 
-- 1.6 安装wget,vim
+- 1.6 安装wget,vim,lrzsz
 ```
+sudo apt-get update
 sudo apt-get install wget
 sudo apt-get install vim
+sudo apt-get install lrzsz
 ```
 
 - 1.7 安装JDK
@@ -200,7 +202,6 @@ sbin/start-dfs.sh
 ```
 sbin/start-yarn.sh
 ```
-
 
 
 
