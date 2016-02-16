@@ -28,25 +28,25 @@ sudo /etc/init.d/ssh start
 
 >**注：**至此，可以利用secureCRT连接容器，注意连接主机名为虚拟机IP，连接端口为之前设置的50001，用户为linshangzhen，密码为linshangzhen
 
-- 1.6 安装JDK
-```
-sudo apt-get install software-properties-common python-software-properties
-sudo add-apt-repository ppa:webupd8team/java
-sodo apt-get update
-apt-get install oracle-java7-installer
-```
 
-- 1.7 安装wget
+- 1.6 安装wget
 ```
 sudo apt-get install -y wget
+```
+
+- 1.7 安装JDK
+```
+cd /usr/lib
+wget http://download.oracle.com/otn-pub/java/jdk/7u79-b15/jdk-7u79-linux-x64.tar.gz
+tar xvzf hadoop-2.6.0.tar.gz
 ```
 
 - 1.8 下载hadoop安装包并解压
 ```
 cd ~
 mkdir hadoop 
-wget http://archive.cloudera.com/cdh5/cdh/5/hadoop-2.6.0-cdh5.5.1.tar.gz
-tar xvzf hadoop-2.6.0-cdh5.5.1.tar.gz
+wget http://mirrors.sonic.net/apache/hadoop/common/hadoop-2.6.0/hadoop-2.6.0.tar.gz
+tar xvzf hadoop-2.6.0.tar.gz
 ```
 
 - 1.9 配置环境变量
@@ -199,7 +199,6 @@ sbin/start-dfs.sh
 ```
 sbin/start-yarn.sh
 ```
-
 
 
 
