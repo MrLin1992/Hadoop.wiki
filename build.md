@@ -38,7 +38,7 @@ sudo apt-get install lrzsz
 ```
 >**注：**嫌JDK和Hadoop下载慢的话，可以在windows下下好后再``rz``到容器里
 
-- 1.7 安装JDK
+- 1.7 下载JDK安装包并解压
 ```
 cd /usr/lib
 wget http://download.oracle.com/otn-pub/java/jdk/7u79-b15/jdk-7u79-linux-x64.tar.gz
@@ -61,7 +61,7 @@ export HADOOP_HOME=/home/linshangzhen/hadoop/hadoop-2.6.0
 export HADOOP_CONFIG_HOME=$HADOOP_HOME/etc/hadoop
 export PATH=$PATH:$HADOOP_HOME/bin
 export PATH=$PATH:$HADOOP_HOME/sbin
-export PATH=$PATH:$JAVA_HOME/sbin
+export PATH=$PATH:$JAVA_HOME/bin
 ```
 使bashrc得修改生效：
 ```
@@ -87,6 +87,7 @@ source ~/.bashrc
 172.17.0.16     slave14
 172.17.0.17     slave15
 ```
+>**注：**此处需谨慎，每次开启容器时ip就分配好了且不能修改，``172.17.0.2``为第一个运行的容器分配的IP
 - 1.11 保存为临时镜像（docker终端）
 ```
 docker ps   //查看容器ID
