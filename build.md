@@ -70,7 +70,22 @@ source ~/.bashrc
 
 - 1.10 修改etc/hosts
 ```
-
+172.17.0.2      master
+172.17.0.3      slave1
+172.17.0.4      slave2
+172.17.0.5      slave3
+172.17.0.6      slave4
+172.17.0.7      slave5
+172.17.0.8      slave6
+172.17.0.9      slave7
+172.17.0.10     slave8
+172.17.0.11     slave9
+172.17.0.12     slave10
+172.17.0.13     slave11
+172.17.0.14     slave12
+172.17.0.15     slave13
+172.17.0.16     slave14
+172.17.0.17     slave15
 ```
 - 1.11 保存为临时镜像（docker终端）
 ```
@@ -208,5 +223,4 @@ sbin/start-dfs.sh
 ```
 sbin/start-yarn.sh
 ```
-
 
