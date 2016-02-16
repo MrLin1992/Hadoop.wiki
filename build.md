@@ -56,8 +56,8 @@ tar xvzf hadoop-2.6.0.tar.gz
 - 1.9 配置环境变量
 修改~/.bashrc文件。在文件末尾加入下面配置信息：
 ```
-export JAVA_HOME=/usr/lib/jvm/java-7-oracle
-export HADOOP_HOME=/home/linshangzhen/hadoop/hadoop-2.6.0-cdh5.5.1
+export JAVA_HOME=/usr/lib/jdk1.7.0_67
+export HADOOP_HOME=/home/linshangzhen/hadoop/hadoop-2.6.0
 export HADOOP_CONFIG_HOME=$HADOOP_HOME/etc/hadoop
 export PATH=$PATH:$HADOOP_HOME/bin
 export PATH=$PATH:$HADOOP_HOME/sbin
@@ -203,7 +203,6 @@ sbin/start-dfs.sh
 ```
 sbin/start-yarn.sh
 ```
-
 
 
 
