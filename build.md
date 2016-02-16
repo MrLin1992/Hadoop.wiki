@@ -126,7 +126,7 @@ cat authorized_keys_from_master  >>  authorized_keys
 - 2.2 hadoop-env.sh配置
 ```
 # The java implementation to use.
-export JAVA_HOME=/usr/lib/jvm/java-7-oracle
+export JAVA_HOME=/usr/lib/jdk1.7.0_67
 ```
 
 - 2.3 core-site.xml配置
