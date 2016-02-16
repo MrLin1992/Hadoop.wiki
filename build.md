@@ -36,6 +36,7 @@ sudo apt-get install wget
 sudo apt-get install vim
 sudo apt-get install lrzsz
 ```
+>**注：**嫌JDK和Hadoop下载慢的话，可以在windows下下好后再``rz``到容器里
 
 - 1.7 安装JDK
 ```
@@ -202,7 +203,6 @@ sbin/start-dfs.sh
 ```
 sbin/start-yarn.sh
 ```
-
 
 
 
