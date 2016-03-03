@@ -58,15 +58,15 @@ tar xvzf jdk-7u79-linux-x64.tar.gz
 ```
 cd ~
 mkdir hadoop 
-wget http://mirrors.sonic.net/apache/hadoop/common/hadoop-2.6.0/hadoop-2.6.0.tar.gz
-tar xvzf hadoop-2.6.0.tar.gz
+wget http://archive.cloudera.com/cdh5/cdh/5/hadoop-2.6.0-cdh5.4.8.tar.gz
+tar xvzf hadoop-2.6.0-cdh5.4.8.tar.gz
 ```
 
 - 1.9 配置环境变量
 修改~/.bashrc文件。在文件末尾加入下面配置信息：
 ```
 export JAVA_HOME=/usr/lib/jdk1.7.0_67
-export HADOOP_HOME=/home/linshangzhen/hadoop/hadoop-2.6.0
+export HADOOP_HOME=/home/linshangzhen/hadoop/hadoop-2.6.0-cdh5.4.8
 export HADOOP_CONFIG_HOME=$HADOOP_HOME/etc/hadoop
 export PATH=$PATH:$HADOOP_HOME/bin
 export PATH=$PATH:$HADOOP_HOME/sbin
